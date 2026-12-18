@@ -80,7 +80,7 @@ On the bench can0 runs in normal mode, because with only two nodes on the wire o
 
 ## 6. In the car
 
-**Before you start.** Use a car you own or have permission to instrument, and do the first sessions parked or on private ground. Many newer cars put the OBD-II port behind a security gateway that only passes diagnostic traffic (Section 2.1: on a car like the Peugeot 208 the port carries only what the gateway forwards). If `find-bitrate.sh` shows no traffic with the ignition on, that is the likely reason, and the box would need to be wired to a bus behind the gateway, which is a bigger step. A plug-in device is itself an attack surface: this one has no transmit path, but keep its SSH password strong and its Wi-Fi off the internet.
+**Before you start.** Use a car you own or have permission to instrument, and do the first sessions parked or on private ground. Many newer cars put the OBD-II port behind a security gateway that only passes diagnostic traffic (Section 2.1: on a car like the Peugeot 208 the port carries only what the gateway forwards). If `find-bitrate.sh` shows no traffic with the ignition on, that is the likely reason, and the box would need to be wired to a bus behind the gateway, which is a bigger step. For a **Tesla Model 3 or Model Y**, see [TESLA.md](TESLA.md): the box plugs into the vehicle bus behind the rear of the centre console through an off-the-shelf adapter harness, with no code changes. A plug-in device is itself an attack surface: this one has no transmit path, but keep its SSH password strong and its Wi-Fi off the internet.
 
 1. **Connect** the pigtail to the OBD-II port and the USB-C lead to the 12 V socket. Ignition on.
 2. **Find the bit rate**: `sudo /opt/canwatch/setup/find-bitrate.sh`. It tries 500, 250, 125 and 1000 kbit/s, all in listen-only mode, so a wrong guess is harmless. Most cars use 500 kbit/s. If yours differs, change `BITRATE` in `/etc/systemd/system/canwatch.service`.
@@ -291,13 +291,14 @@ The sketch compiles with esp32 core 3.3.9 for the ESP32S3 Dev Module with the se
 | `setup/bench-test.sh`, `setup/vcan-test.sh` | Tests without a car |
 | `tests/test_on_road.py` | Replays the ROAD dataset through the detector |
 | `bill_of_materials.csv` | Full parts list |
-| `figures/` | Wiring, software and bench-test illustrations (fig4: Feather wiring, fig5: Feather stripboard layout, fig6: Waveshare wiring, fig7: OBD-II pinout) |
+| `figures/` | Wiring, software and bench-test illustrations (fig4: Feather wiring, fig5: Feather stripboard layout, fig6: Waveshare wiring, fig7: OBD-II pinout, fig8: Tesla connection) |
 | `esp32/canwatch_esp32/` | Arduino sketch for the Feather ESP32-S3 (also builds for the Nano ESP32): `canwatch_core.h` (detector), `app.h` (CAN, LED, Wi-Fi), `config.h`, `model.h` |
 | `esp32/tools/` | `export_model_h.py` (model.json to model.h), `serial_record.py` (record learning drives over USB) |
 | `esp32/tests/` | C++ core test and comparison with the Python detector |
 | `esp32/bill_of_materials_esp32.csv` | ESP32 parts list, Feather build |
 | `esp32/bill_of_materials_waveshare.csv` | ESP32 parts list, Waveshare build |
 | `OBD_KIT.md`, `obd_connector_kit.csv` | OBD-II connector kit: parts, pinout per build, how to make the lead |
+| `TESLA.md`, `tesla_kit.csv` | Using canwatch on a Tesla Model 3 or Model Y: where to connect, adapter harness, learning drives |
 | `experiments/` | The thesis experiments rebuilt (v1, v2, two-sided v2, state grammar, ANTLR4 grammars) and their per-capture results. Datasets are not included: download ROAD, can-train-and-test, SynCAN and GEM-CAN from their publishers. |
 
 ## Licence

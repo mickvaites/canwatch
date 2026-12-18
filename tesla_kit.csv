@@ -1,0 +1,6 @@
+Item,Part,Qty,Supplier (example),Unit price GBP,Price basis,Purpose
+TS1,"Tesla Model 3 / Model Y OBD-II diagnostic adapter harness (in-line Y-cable for the rear-console connector, female OBD-II socket); choose the version for your model and build date",1,Amazon UK / eBay UK / EVoffer / Enhauto,30.00,Estimate (prices vary £20-45),Brings the vehicle CAN bus (500 kbit/s) and switched 12 V out to a standard OBD-II socket
+TS2,Plastic trim removal tool,1,Halfords / Amazon UK,5.00,Estimate,Unclip the cover at the rear of the centre console without marking it
+TS3,Short OBD-II extension lead 30-50 cm (optional; same as OBD kit K2),1,Amazon UK / eBay UK,6.00,Estimate,Lets the box sit under a rear seat or in the console bin
+,,,,,,
+,Total (TS1-TS2),,,35.00,About £35 incl. VAT; add the OBD kit (OBD_KIT.md) and any canwatch build,
