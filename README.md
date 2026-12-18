@@ -154,6 +154,7 @@ Both use the same OBD-II lead as this build ([OBD_KIT.md](OBD_KIT.md)). This Ras
 | `figures/` | Wiring, software and bench-test illustrations (fig7: OBD-II pinout, fig8: Tesla connection) |
 | `OBD_KIT.md`, `obd_connector_kit.csv` | OBD-II connector kit: parts, pinout per build, how to make the lead |
 | `TESLA.md`, `tesla_kit.csv` | Using canwatch on a Tesla Model 3 or Model Y: where to connect, adapter harness, learning drives |
+| `docs/Anomalies in in-vehicle networks - 8-slide talk.pptx` | 8-slide talk on the research for a general audience, with speaker notes |
 | `experiments/` | The thesis experiments rebuilt (v1, v2, two-sided v2, state grammar, ANTLR4 grammars) and their per-capture results. Datasets are not included: download ROAD, can-train-and-test, SynCAN and GEM-CAN from their publishers. |
 
 ## Licence
