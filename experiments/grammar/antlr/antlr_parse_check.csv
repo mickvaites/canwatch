@@ -1,0 +1,24 @@
+vehicle,capture,windows,runs,prototype_illegal,antlr_errors,antlr_illegal_transitions,start_state_error,same_positions,first_error
+ROAD,ambient_dyno_drive_basic_long,1250,1,0,0,0,False,True,
+ROAD,ambient_dyno_exercise_all_bits,2172,45,0,0,0,False,True,
+ROAD,ambient_dyno_drive_extended_long,657,10,0,1,0,True,True,"mismatched input 'PARTIAL_25' expecting {'RUNNING', 'PARTIAL_52'}"
+ROAD,ambient_highway_street_driving_long,3764,16,15,15,15,False,True,mismatched input 'OFF' expecting <EOF>
+ROAD,ambient_dyno_drive_benign_anomaly,456,28,3,3,3,False,True,mismatched input 'PARTIAL_83' expecting <EOF>
+ROAD,correlated_signal_attack_1,33,1,0,0,0,False,True,
+ROAD,max_speedometer_attack_1,88,1,0,0,0,False,True,
+Chevrolet Impala,attack-free-1,1350,541,0,0,0,False,True,
+Chevrolet Impala,accessory-1,143,58,0,0,0,False,True,
+Chevrolet Impala,attack-free-2,874,350,0,0,0,False,True,
+Chevrolet Impala,accessory-2,156,64,0,1,0,True,True,extraneous input 'CYCLE_B' expecting 'CYCLE_A'
+Chevrolet Traverse,attack-free-1,444,1,0,0,0,False,True,
+Chevrolet Traverse,accessory-1,264,1,0,0,0,False,True,
+Chevrolet Traverse,attack-free-2,286,1,0,0,0,False,True,
+Chevrolet Traverse,accessory-2,153,1,0,0,0,False,True,
+Chevrolet Silverado,attack-free-3,666,666,0,0,0,False,True,
+Chevrolet Silverado,accessory-3,84,84,0,0,0,False,True,
+Chevrolet Silverado,attack-free-4,503,503,0,0,0,False,True,
+Chevrolet Silverado,accessory-4,173,173,0,0,0,False,True,
+Subaru Forester,attack-free-3,572,2,0,0,0,False,True,
+Subaru Forester,accessory-3,196,1,0,0,0,False,True,
+Subaru Forester,attack-free-4,208,1,0,0,0,False,True,
+Subaru Forester,accessory-4,47,3,1,1,1,False,True,mismatched input 'RUNNING' expecting <EOF>

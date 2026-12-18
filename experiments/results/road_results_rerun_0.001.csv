@@ -1,0 +1,34 @@
+capture,family,windows,attack_windows,v1_detected,v2_detected,v1_false,v2_false,normal_windows,v2_named,v2_delay,v2_top_ids
+accelerator_attack_drive_1,Accelerator (no injection),86,86,0,0,0,0,0,,,
+accelerator_attack_drive_2,Accelerator (no injection),72,72,0,3,0,0,0,,,33
+accelerator_attack_reverse_1,Accelerator (no injection),86,86,0,0,0,0,0,,,
+accelerator_attack_reverse_2,Accelerator (no injection),105,105,0,0,0,0,0,,,
+correlated_signal_attack_1,Correlated signal,33,22,0,21,0,0,11,21.0,0.8081490000000002,6E0
+correlated_signal_attack_1_masquerade,Masquerade,33,22,0,0,0,0,11,0.0,,
+correlated_signal_attack_2,Correlated signal,28,22,0,22,0,0,6,22.0,0.16952299999999987,6E0
+correlated_signal_attack_2_masquerade,Masquerade,28,22,0,0,0,0,6,0.0,,
+correlated_signal_attack_3,Correlated signal,16,12,0,12,0,0,4,12.0,0.6815179999999996,6E0
+correlated_signal_attack_3_masquerade,Masquerade,16,12,0,0,0,0,4,0.0,,
+fuzzing_attack_1,Fuzzing,20,4,0,4,0,0,16,,0.3770249999999997,"FFF,30A,D0"
+fuzzing_attack_2,Fuzzing,13,2,0,2,0,0,11,,0.6322019999999995,"FFF,297"
+fuzzing_attack_3,Fuzzing,5,1,0,1,0,0,4,,0.17555299999999985,D0
+max_engine_coolant_temp_attack,Max coolant temperature,25,6,0,1,0,0,19,1.0,4.020921999999999,4E7
+max_engine_coolant_temp_attack_masquerade,Masquerade,25,6,0,0,0,0,19,0.0,,
+max_speedometer_attack_1,Max speedometer,88,25,0,25,0,0,63,25.0,0.9907960000000031,D0
+max_speedometer_attack_1_masquerade,Masquerade,88,25,0,24,0,0,63,0.0,0.9907960000000031,280
+max_speedometer_attack_2,Max speedometer,59,32,0,32,0,0,27,32.0,0.9907749999999993,D0
+max_speedometer_attack_2_masquerade,Masquerade,59,32,0,0,0,0,27,0.0,,
+max_speedometer_attack_3,Max speedometer,86,62,0,62,0,0,24,62.0,0.483511,D0
+max_speedometer_attack_3_masquerade,Masquerade,86,62,0,0,0,0,24,0.0,,
+reverse_light_off_attack_1,Reverse light off,28,8,0,8,0,0,20,8.0,0.3720770000000009,D0
+reverse_light_off_attack_1_masquerade,Masquerade,28,8,0,0,0,0,20,0.0,,
+reverse_light_off_attack_2,Reverse light off,40,24,0,24,0,0,16,24.0,0.8313919999999992,D0
+reverse_light_off_attack_2_masquerade,Masquerade,40,24,0,0,0,0,16,0.0,,
+reverse_light_off_attack_3,Reverse light off,57,25,0,25,0,0,32,25.0,0.47591500000000053,D0
+reverse_light_off_attack_3_masquerade,Masquerade,57,25,0,0,0,0,32,0.0,,
+reverse_light_on_attack_1,Reverse light on,54,21,0,20,0,0,33,20.0,1.0708230000000007,D0
+reverse_light_on_attack_1_masquerade,Masquerade,54,21,0,0,0,0,33,0.0,,
+reverse_light_on_attack_2,Reverse light on,72,38,0,38,0,0,34,38.0,0.5928660000000008,D0
+reverse_light_on_attack_2_masquerade,Masquerade,72,38,0,0,0,0,34,0.0,,
+reverse_light_on_attack_3,Reverse light on,64,24,0,24,0,0,40,24.0,0.9297220000000017,D0
+reverse_light_on_attack_3_masquerade,Masquerade,64,24,0,0,0,0,40,0.0,,

@@ -1,0 +1,8 @@
+dataset,capture,windows,attack_windows,normal_windows,v1_detected,v2_detected,v1_false,v2_false,v2_unseen,attack_ids,v2_named,v2two_detected,v2two_false
+SynCAN,normal,4500,0,4500,0,0,670,0,0,0,,0.0,0.0
+SynCAN,flooding,4500,861,3639,860,860,741,0,0,10,,860.0,0.0
+SynCAN,suppress,4500,918,3582,913,0,625,0,0,10,,909.0,0.0
+SynCAN,plateau,4500,847,3653,8,0,24,0,0,10,,0.0,0.0
+SynCAN,continuous,4500,692,3808,21,0,87,0,0,10,,0.0,0.0
+SynCAN,playback,4500,682,3818,26,0,114,0,0,10,,0.0,0.0
+GEM-CAN,attack scenario (DoS + brake + steering tampering),30,23,7,16,17,0,0,17,3,,,

@@ -143,3 +143,8 @@ Once the model is learned, watching needs only the arrays in `model.json`: about
 | `tests/test_on_road.py` | Replays the ROAD dataset through the detector |
 | `bill_of_materials.csv` | Full parts list |
 | `figures/` | Wiring, software and bench-test illustrations |
+| `experiments/` | The thesis experiments rebuilt (v1, v2, two-sided v2, state grammar, ANTLR4 grammars) and their per-capture results. Datasets are not included: download ROAD, can-train-and-test, SynCAN and GEM-CAN from their publishers. |
+
+## Licence
+
+MIT, see `LICENSE`.

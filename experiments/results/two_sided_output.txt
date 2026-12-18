@@ -1,0 +1,17 @@
+ROAD two-sided threshold 100.00
+ benign ambient_dyno_drive_basic_short 0 / 444
+ benign ambient_dyno_drive_benign_anomaly 0 / 456
+ benign ambient_dyno_drive_extended_short 0 / 359
+ benign ambient_dyno_drive_radio_infotainment 0 / 390
+ benign ambient_dyno_drive_winter 0 / 47
+ benign ambient_dyno_exercise_all_bits 0 / 2172
+ benign ambient_dyno_idle_radio_infotainment 0 / 660
+ benign ambient_dyno_reverse 0 / 51
+ benign ambient_highway_street_driving_diagnostics 0 / 469
+ benign ambient_highway_street_driving_long 0 / 3764
+ROAD benign total 0 / 8812
+ROAD masquerade two-sided 0 / 321
+Chevrolet Impala accessory alerts 4 / 299 | attacks 849 / 850 false 260 / 8997
+Chevrolet Traverse accessory alerts 0 / 417 | attacks 200 / 263 false 714 / 12808
+Chevrolet Silverado accessory alerts 0 / 257 | attacks 881 / 943 false 0 / 5986
+Subaru Forester accessory alerts 243 / 243 | attacks 1284 / 1287 false 608 / 7632

@@ -1,0 +1,11 @@
+capture,windows,v1_alerts,v2_alerts,v2_unseen,v2_top
+ambient_dyno_drive_basic_short,444,0,0,0,
+ambient_dyno_drive_benign_anomaly,456,10,12,0,"297,280,21D"
+ambient_dyno_drive_extended_short,359,0,9,0,"21D,297,1A4"
+ambient_dyno_drive_radio_infotainment,390,0,1,0,1A4
+ambient_dyno_drive_winter,47,0,0,0,
+ambient_dyno_exercise_all_bits,2172,38,25,0,"21D,297,280"
+ambient_dyno_idle_radio_infotainment,660,0,4,0,"21D,297"
+ambient_dyno_reverse,51,0,0,0,
+ambient_highway_street_driving_diagnostics,469,0,0,0,
+ambient_highway_street_driving_long,3764,2,7,0,"280,30A"
