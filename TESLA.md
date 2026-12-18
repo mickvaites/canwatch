@@ -21,6 +21,16 @@ The connector sits behind a clip-off cover at the **rear of the centre console**
 | 16 | +12 V, on only while the car is awake |
 | 4 and 5 | Ground (check with a meter: some harnesses wire only one of them) |
 
+Which harness fits which car, according to sellers' fit lists:
+
+| Car | Harness |
+|---|---|
+| Model 3 built from early 2019 to about October 2023 | 26-pin rear-console harness ("Model 3 / Model Y, post January 2019") |
+| Model Y built from 2020 to early 2025 | the same 26-pin rear-console harness |
+| Model 3 "Highland" (from about October 2023) and Model Y "Juniper" (from about February 2025) | a different 20-pin harness; sellers place it elsewhere in the car |
+
+On Model Ys built from 2022 the metal behind the console cover was redesigned, and owners report that some bulkier harnesses stop the cover from closing. Choose a slim harness with a short flying lead, and rotate the joined connectors to make room before refitting the cover. Each car needs its own harness, and its own learned model, because no two cars' traffic is the same. You can move one canwatch box between cars, but load that car's model each time.
+
 Harnesses are sold for "Model 3 / Model Y" under names such as *Tesla OBD-II diagnostic adapter cable* (EVoffer, Enhauto, GPS-tracker suppliers, Amazon UK, eBay UK). Vendors sell different versions for different build dates, and the 2024+ Model 3 ("Highland") and 2025+ Model Y ("Juniper") may need their own. **Check the vendor's fit list against your car's model and build date** (on the touchscreen under *Software → Additional Vehicle Information*, or on the VIN) before you buy.
 
 ## Fitting
@@ -56,4 +66,4 @@ Then record one ordinary 30-minute drive, tagged `calibrate`, to set the thresho
 - **Other buses.** The chassis bus and the party bus aren't on this harness. This guide covers the vehicle bus only.
 - Nothing in this guide has been tested on a Tesla yet. The pins, bit rate and traffic figures come from Tesla's bulletin, harness vendors' documentation and published logging write-ups.
 
-Sources: Tesla service bulletin [CD-20-17-001, Model 3/Y third-party CAN bus interface](https://service.tesla.com/docs/ServiceBulletins/External/CD/CD-20-17-001_Model_3Y_Third-Party_CAN_Bus_Interface_R4.pdf); Tesla Model Y service manual, [Toolbox connect and disconnect](https://service.tesla.com/docs/ModelY/ServiceManual/en-us/GUID-1255FAF4-AB26-4104-91E0-132F0AAFF872.html) (DoIP from April 2024); TeslaTap, [Extracting internal vehicle data](https://teslatap.com/modifications/extracting-internal-vehicle-data/) (connector location, 20-pin and 26-pin, vehicle CAN on pins 18 and 19); AutoPi, [Tesla OBD-II adapter for Model 3/Y](https://docs.autopi.io/hardware/accessories/tesla-obd2-adapter-model-3-y/) (pin mapping); CSS Electronics, [Tesla Model 3 CAN data case study](https://csselectronics.com/pages/tesla-data-dashboard-telematics-can-bus-grafana) (traffic volume).
+Sources: Zverski, [Scan My Tesla diagnostics guide](https://tesla.zverski.eu/en/articles/all-scan-my-tesla-diagnostics) (harness by build date); Tesla Motors Club, [OHP adapter in a 2022 Model Y](https://teslamotorsclub.com/tmc/threads/ohp-obd-ii-adapter-in-a-2022-7say-1nf3-model-y.252549/) (cover fit); Tesla service bulletin [CD-20-17-001, Model 3/Y third-party CAN bus interface](https://service.tesla.com/docs/ServiceBulletins/External/CD/CD-20-17-001_Model_3Y_Third-Party_CAN_Bus_Interface_R4.pdf); Tesla Model Y service manual, [Toolbox connect and disconnect](https://service.tesla.com/docs/ModelY/ServiceManual/en-us/GUID-1255FAF4-AB26-4104-91E0-132F0AAFF872.html) (DoIP from April 2024); TeslaTap, [Extracting internal vehicle data](https://teslatap.com/modifications/extracting-internal-vehicle-data/) (connector location, 20-pin and 26-pin, vehicle CAN on pins 18 and 19); AutoPi, [Tesla OBD-II adapter for Model 3/Y](https://docs.autopi.io/hardware/accessories/tesla-obd2-adapter-model-3-y/) (pin mapping); CSS Electronics, [Tesla Model 3 CAN data case study](https://csselectronics.com/pages/tesla-data-dashboard-telematics-can-bus-grafana) (traffic volume).
