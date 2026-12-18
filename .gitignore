@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+model.json
+learn/
+evidence/
+alerts.jsonl
+*.log

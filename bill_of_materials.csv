@@ -1,0 +1,24 @@
+Item,Part,Qty,Supplier (example),Unit price GBP,Price basis,Purpose
+1,Raspberry Pi 4 Model B 1GB (2GB if you want a desktop),1,The Pi Hut,33.60,Checked 17 Dec 2026,Runs the detector; 1 GB is plenty for Raspberry Pi OS Lite
+2,Waveshare 2-CH Isolated CAN FD HAT (MCP2518FD; SKU WAV-17075),1,The Pi Hut,44.10,Checked 18 Dec 2026,CAN controller with galvanic isolation and TVS protection; supports listen-only; 2nd channel used for bench tests
+3,microSD card 32 GB A1/A2 (e.g. Raspberry Pi branded or SanDisk Extreme),1,The Pi Hut / any,9.00,Estimate,Raspberry Pi OS Lite + recordings and evidence logs
+4,OBD-II J1962 16-pin male connector to open-ended pigtail cable (about 1 m),1,Amazon / eBay / Copperhill,10.00,Estimate,Connects the car's diagnostic port to the HAT screw terminals (pins 5 / 6 / 14 used)
+5,12 V car socket to USB-C adapter (5 V 3 A or USB-PD 15 W+),1,Any (e.g. Anker / Belkin),12.00,Estimate,Powers the Pi in the car
+6,USB-C to USB-C (or USB-A to USB-C) cable 1 m rated 3 A,1,Any,5.00,Estimate,Power lead
+7,Raspberry Pi 15W USB-C Power Supply UK plug,1,The Pi Hut,7.70,Checked 17 Dec 2026,Bench power for setup and bench test
+8,M2.5 nylon standoff kit (11 mm + 20 mm) with screws,1,Any,5.00,Estimate,Secures the HAT on the Pi and the stack in the box
+9,Ventilated ABS project enclosure about 120 x 90 x 50 mm,1,Any (e.g. Hammond 1591),9.00,Estimate,Holds the Pi + HAT; drill for cable gland and USB-C
+10,Cable gland PG7 + 3 bootlace ferrules 0.5 mm2 + heat-shrink,1,Any,4.00,Estimate,Strain relief and clean screw-terminal connections; heat-shrink caps unused wires
+11,Pi 4 heatsink set (adhesive),1,Any,3.00,Estimate,Cooling in a hot cabin
+12,Jumper wires (3) for CAN_0 to CAN_1 bench link,1,Any,2.00,Estimate,Bench test without a car
+,,,,,,
+,Total (items 1-12),,,144.40,About £145 incl. VAT,
+,,,,,,
+,Tools (not in total),,,,,
+T1,Digital multimeter,1,,,,Check which pigtail wire is pin 5 / 6 / 14 / 16 before connecting
+T2,Small flat screwdriver and ferrule crimper,1,,,,Screw terminals
+T3,Laptop with SSH (Wi-Fi),1,,,,Setup and downloading recordings
+,,,,,,
+,Optional,,,,,
+O1,DS3231 RTC module or Raspberry Pi 5 (built-in RTC),1,,,,True wall-clock times in the car with no network; otherwise alerts carry the last-saved time
+O2,USB flash drive 32 GB,1,,6.00,Estimate,Keep recordings off the SD card

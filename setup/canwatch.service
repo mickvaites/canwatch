@@ -1,0 +1,17 @@
+[Unit]
+Description=canwatch listen-only CAN intrusion detector
+After=network.target
+
+[Service]
+Type=simple
+Environment=BITRATE=500000
+ExecStartPre=/opt/canwatch/setup/can0-listen-only.sh ${BITRATE}
+ExecStart=/usr/bin/python3 /opt/canwatch/canwatch/canwatch.py watch \
+  --model /var/lib/canwatch/model.json --channel can0 \
+  --alerts /var/lib/canwatch/alerts.jsonl --evidence /var/lib/canwatch/evidence \
+  --leds --web 8080 --quiet
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

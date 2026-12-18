@@ -1,0 +1,8 @@
+# --- canwatch: add to the end of /boot/firmware/config.txt, then reboot ---
+# Waveshare 2-CH CAN FD HAT (MCP2518FD), mode A (jumpers as shipped).
+dtparam=spi=on
+# CAN_0 -> can0: the channel wired to the car (SPI0 CE0, interrupt on GPIO 25)
+dtoverlay=mcp251xfd,spi0-0,interrupt=25
+# CAN_1 -> can1: used only on the bench to play recorded traffic into can0
+dtoverlay=spi1-3cs
+dtoverlay=mcp251xfd,spi1-0,interrupt=24
