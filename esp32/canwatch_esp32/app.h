@@ -13,14 +13,35 @@
 WebServer server(80);
 #endif
 
-#ifdef LED_RED            // Nano ESP32 RGB LED, active low
-#define LED_ON LOW
-#define LED_OFF HIGH
-#else                     // other ESP32 boards: single LED, alerts only
-#define LED_RED LED_BUILTIN
-#define LED_ON HIGH
-#define LED_OFF LOW
+// Status LED: one colour at a time. 0 = off, 'g' = green, 'r' = red, 'b' = blue.
+// Feather ESP32-S3: on-board NeoPixel. Nano ESP32: on-board RGB LED (active low).
+// Other boards: LED_BUILTIN lights for red only.
+static char led_now = 1;
+static void led(char c) {
+  if (c == led_now) return;
+  led_now = c;
+#if defined(PIN_NEOPIXEL)
+  rgbLedWrite(PIN_NEOPIXEL, c == 'r' ? 40 : 0, c == 'g' ? 40 : 0, c == 'b' ? 40 : 0);
+#elif defined(LED_RED) && defined(LED_GREEN) && defined(LED_BLUE)
+  digitalWrite(LED_RED, c == 'r' ? LOW : HIGH);
+  digitalWrite(LED_GREEN, c == 'g' ? LOW : HIGH);
+  digitalWrite(LED_BLUE, c == 'b' ? LOW : HIGH);
+#else
+  digitalWrite(LED_BUILTIN, c == 'r' ? HIGH : LOW);
 #endif
+}
+static void led_begin() {
+#if defined(PIN_NEOPIXEL)
+#ifdef NEOPIXEL_POWER
+  pinMode(NEOPIXEL_POWER, OUTPUT); digitalWrite(NEOPIXEL_POWER, HIGH);
+#endif
+#elif defined(LED_RED) && defined(LED_GREEN) && defined(LED_BLUE)
+  pinMode(LED_RED, OUTPUT); pinMode(LED_GREEN, OUTPUT); pinMode(LED_BLUE, OUTPUT);
+#else
+  pinMode(LED_BUILTIN, OUTPUT);
+#endif
+  led(0);
+}
 
 static CanwatchCore core(CW_IDS, CW_MEDIAN, CW_SPREAD, CW_N, CW_THRESHOLD);
 static volatile bool recording = (CW_N == 0) || CW_START_RECORDING;
@@ -94,7 +115,7 @@ static void start_can() {
   twai_filter_config_t f = TWAI_FILTER_CONFIG_ACCEPT_ALL();
   if (twai_driver_install(&g, &tc, &f) != ESP_OK || twai_start() != ESP_OK) {
     Serial.println("ERROR: CAN controller did not start");
-    for (;;) { digitalWrite(LED_RED, LED_ON); delay(150); digitalWrite(LED_RED, LED_OFF); delay(150); }
+    for (;;) { led('r'); delay(150); led(0); delay(150); }
   }
 }
 
@@ -134,11 +155,7 @@ setInterval(f,1000);f()</script>)HTML";
 
 static void cw_setup() {
   Serial.begin(115200);
-  pinMode(LED_RED, OUTPUT); digitalWrite(LED_RED, LED_OFF);
-#ifdef LED_GREEN
-  pinMode(LED_GREEN, OUTPUT); pinMode(LED_BLUE, OUTPUT);
-  digitalWrite(LED_GREEN, LED_OFF); digitalWrite(LED_BLUE, LED_OFF);
-#endif
+  led_begin();
   lock = xSemaphoreCreateMutex();
   delay(1500);
   Serial.printf("# canwatch_esp32: %u IDs, threshold %.2f, %d bit/s, listen-only. Mode: %s\n",
@@ -161,11 +178,10 @@ static void cw_loop() {
     else if (cmd == "status") { String s; status_json(s); Serial.println(s); }
   }
   bool alert_on = last_alert_ms && millis() - last_alert_ms < 10000;
-  digitalWrite(LED_RED, alert_on && (millis() / 150) % 2 ? LED_ON : LED_OFF);
-#ifdef LED_GREEN
-  digitalWrite(LED_GREEN, !recording && !alert_on && millis() - last_window_ms < 2000 && (millis() / 500) % 2 ? LED_ON : LED_OFF);
-  digitalWrite(LED_BLUE, recording ? LED_ON : LED_OFF);
-#endif
+  bool watching = millis() - last_window_ms < 2000 && (millis() / 500) % 2;
+  if (alert_on) led((millis() / 150) % 2 ? 'r' : 0);   // red flashes for 10 s after an alert
+  else if (recording) led('b');                        // blue: recording
+  else led(watching ? 'g' : 0);                        // green blinks: watching
 #if CW_WIFI
   server.handleClient();
 #endif

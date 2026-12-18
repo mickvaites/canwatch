@@ -126,93 +126,101 @@ The 0.01 results match the 18 December re-run of Chapter 5 alert for alert (thre
 
 ## 8. From prototype to microcontroller
 
-Once the model is learned, watching needs only the arrays in `model.json`: about 100 IDs × (median, spread) as 16-bit integers, plus a lookup from ID to index. That fits easily in an STM32 or ESP32 with a built-in CAN controller (ESP32 "TWAI" has a listen-only mode) and a transceiver such as the SN65HVD230. The learning and building would stay on a laptop; the microcontroller would only count, compare and raise an alert. This is the production path Section 9.3 points to; Section 9 below is a first version of it, built on an Arduino Nano ESP32.
+Once the model is learned, watching needs only the arrays in `model.json`: about 100 IDs × (median, spread) as 16-bit integers, plus a lookup from ID to index. That fits easily in an STM32 or ESP32 with a built-in CAN controller (ESP32 "TWAI" has a listen-only mode) and a transceiver such as the SN65HVD230. The learning and building would stay on a laptop; the microcontroller would only count, compare and raise an alert. This is the production path Section 9.3 points to; Section 9 below is a first version of it, built on an Adafruit Feather ESP32-S3.
 
-## 9. ESP32 option (Arduino Nano ESP32)
+## 9. ESP32 option (Adafruit Feather ESP32-S3)
 
-A cheaper, smaller build of the same detector: about £64 instead of £145. It runs the v2 detector only (no state layer, no evidence files), and needs a laptop for the learning drives. It is the microcontroller route Section 9.3 mentions, and the step towards a production device.
+This is a cheaper, smaller build of the same detector: about £63 instead of £145. It runs the v2 detector only, with no state layer and no evidence files, and it needs a laptop for the learning drives. It is the microcontroller route Section 9.3 mentions, and a step towards a production device. The same code is also published on its own as [canwatchesp32](https://github.com/mickvaites/canwatchesp32).
 
-![ESP32 wiring](figures/fig4_esp32_wiring.png)
+### Why these parts
 
-**Why these parts.** The **Arduino Nano ESP32** (ESP32-S3) has a CAN controller built in (Espressif call it TWAI) that has a listen-only mode, plus Wi-Fi and an RGB LED. It is an official Arduino board, so it uses the normal Arduino IDE. The **Adafruit CAN Pal** (TJA1051T/3) is a 3.3 V CAN transceiver with a **silent pin**: tied to 3.3 V, it switches the transmitter off in hardware. So this version is listen-only twice over, with the software setting and the wiring both preventing transmission. It also has a termination switch, which must be OFF in the car. Boards with a transceiver built in (such as the LILYGO T-CAN485) were not chosen: the T-CAN485's power input is rated to 12 V, below a running car's 14.4 V, and it has no silent pin.
+The **Adafruit Feather ESP32-S3** (4 MB flash, 2 MB PSRAM; Adafruit 5477) has a CAN controller built into its chip. Espressif call it TWAI, and it has a listen-only mode. The board also has Wi-Fi, a NeoPixel status LED and USB-C, and it programs from the normal Arduino IDE. The **Adafruit CAN Pal** (TJA1051T/3; Adafruit 5708) is a 3.3 V CAN transceiver with a **silent pin**. Tied to 3.3 V, that pin switches the transmitter off in hardware. So this version is listen-only twice over: the software setting and the wiring each prevent transmission. The CAN Pal also has a termination switch, which must be OFF in the car. Both parts come from Pimoroni.
 
-**Bill of materials:** [`esp32/bill_of_materials_esp32.csv`](esp32/bill_of_materials_esp32.csv). Both main parts were out of stock at The Pi Hut on 18 December 2026. CPC Farnell, RS and Rapid stock the Nano ESP32; Pimoroni and Adafruit stock the CAN Pal.
+The same sketch still builds for an **Arduino Nano ESP32**. It picks that board's pins automatically (D8 and D9) and uses its RGB LED. The stripboard layout below is for the Feather.
+
+### Bill of materials
+
+The full list is in [`esp32/bill_of_materials_esp32.csv`](esp32/bill_of_materials_esp32.csv). Prices are typical, including VAT; check them at Pimoroni when you order.
 
 | # | Part | Qty | Price |
 |---|---|---|---|
-| 1 | Arduino Nano ESP32 with headers (ABX00083) | 1 | £18.10 |
-| 2 | Adafruit CAN Pal, TJA1051T/3 (product 5708) | 1 | £3.60 |
-| 3 | Stripboard (Veroboard), 2.54 mm, at least 24 holes × 17 strips | 1 | ~£4 |
-| 4 | 15-way 2.54 mm female headers (for the Nano) and solid insulated link wire | 2 + wire | ~£3 |
-| 5 | OBD-II male to open-ended pigtail, about 1 m | 1 | ~£10 |
-| 6 | 12 V car socket to USB-C adapter | 1 | ~£12 |
-| 7 | USB-C data cable, 1 m | 1 | ~£5 |
-| 8 | Small enclosure + cable gland | 1 | ~£6 |
-| 9 | Ferrules and heat-shrink | 1 | ~£2 |
-| | **Total** | | **about £64** |
+| 1 | Adafruit Feather ESP32-S3, 4 MB flash + 2 MB PSRAM (Adafruit 5477), Pimoroni | 1 | ~£17 |
+| 2 | Adafruit CAN Pal, TJA1051T/3 (Adafruit 5708), Pimoroni | 1 | ~£4 |
+| 3 | Feather female header kit, 12-pin + 16-pin (Adafruit 2886), Pimoroni | 1 | ~£1 |
+| 4 | Stripboard (Veroboard), 2.54 mm, at least 26 holes × 20 strips | 1 | ~£4 |
+| 5 | Solid insulated link wire | 1 | ~£2 |
+| 6 | OBD-II male to open-ended pigtail, about 1 m | 1 | ~£10 |
+| 7 | 12 V car socket to USB-C adapter | 1 | ~£12 |
+| 8 | USB-C data cable, 1 m | 1 | ~£5 |
+| 9 | Small enclosure + cable gland | 1 | ~£6 |
+| 10 | Ferrules and heat-shrink | 1 | ~£2 |
+| | **Total** | | **about £63** |
 
 ### Wiring
 
+![ESP32 wiring](figures/fig4_esp32_wiring.png)
+
 | From | To |
 |---|---|
-| CAN Pal VCC | Nano 3V3 |
-| CAN Pal **SLNT** | Nano **3V3** (silent: transmitter off) |
-| CAN Pal GND | Nano GND |
-| CAN Pal RX | Nano D9 (GPIO18) |
-| CAN Pal TX | Nano D8 (GPIO17) |
+| CAN Pal Vcc | Feather 3V |
+| CAN Pal **SLNT** | Feather **3V** (silent: transmitter off) |
+| CAN Pal GND | Feather GND |
+| CAN Pal RX | Feather pin 6 (GPIO6) |
+| CAN Pal TX | Feather pin 5 (GPIO5) |
 | CAN Pal terminal H | OBD pin 6 (CAN-High) |
 | CAN Pal terminal L | OBD pin 14 (CAN-Low) |
 | CAN Pal terminal GND | OBD pin 5 (signal ground) |
 | CAN Pal termination switch | **OFF** |
 | OBD pin 16 (+12 V) and all other wires | not connected, insulated |
 
-### Software
-
-1. Install the **Arduino IDE 2**. In Boards Manager install **esp32 by Espressif Systems** (tested with 3.3.9), then select **Tools → Board → esp32 → Arduino Nano ESP32**.
-2. Open `esp32/canwatch_esp32/canwatch_esp32.ino`. In `config.h`, set `CW_BITRATE` (500000 for most cars) and change `CW_WIFI_PASSWORD`. Upload. With no model loaded, it starts in **record** mode and the LED is blue.
-3. **Learning drives.** Plug the Nano into a laptop (it powers from the laptop's USB) and record each operating state, using the same plan as in Section 6:
-   ```
-   pip install pyserial numpy
-   python3 esp32/tools/serial_record.py --port /dev/cu.usbmodem101 --tag idle --minutes 10
-   ```
-   (Windows: `--port COM5`. The Arduino IDE shows the port name.) Close the Arduino Serial Monitor first, because only one program can use the port.
-4. **Build the model on the laptop** with the same program as the Pi, then turn it into a header file for the sketch:
-   ```
-   python3 canwatch/canwatch.py build --learn 'learn/*.log' --calibrate 'learn/calibrate__*.log' --no-states -o model.json
-   python3 esp32/tools/export_model_h.py model.json > esp32/canwatch_esp32/model.h
-   ```
-5. Upload the sketch again. It now starts in **watch** mode. Then:
-   - The LED blinks green while it watches and flashes red for 10 s after an alert.
-   - Alerts are printed over USB as JSON lines, for example `ALERT {"top_id":"0D0","reason":"ID 0D0 sent 200 frames in 1 s (normally 100)",...}`.
-   - The status page is on Wi-Fi network `canwatch` at `http://192.168.4.1/`. It also shows the controller's count of frames missed, which should stay at 0.
-   - In the Serial Monitor, type `record`, `watch` or `status` to switch mode or check.
-
-
 ### Building it on stripboard
 
 ![Stripboard layout](figures/fig5_stripboard.png)
 
-The layout uses a piece of 2.54 mm stripboard (Veroboard) 24 holes wide and 17 strips high, with the strips running left to right. The Nano ESP32 plugs into two 15-way female headers so it can be removed for programming. The CAN Pal sits on its own 7-way male header, turned so its header runs down column O and its screw terminal faces outwards.
+The layout uses a piece of 2.54 mm stripboard (Veroboard) 26 holes wide and 20 strips high, with the strips running left to right. The Feather plugs into the 16-way and 12-way female headers, so it can be removed. The CAN Pal sits on its own 7-way male header, turned so the header runs down column Q and the screw terminal faces outwards.
 
-1. **Check the pin labels.** The drawing assumes the Nano's usual pin order: looking from the top with the USB socket at the top, the left side reads D13, 3V3, B0, A0–A7, VBUS, B1, GND, VIN, and the right side D12, D11 … D2, GND, RST, RX0, TX1. The CAN Pal header, with the screw terminal pointing right, reads Vcc, GND, RX, TX, SLNT, CANH, CANL from top to bottom. Compare both with the silkscreen on your boards before cutting.
-2. **Cut the strips** on the copper side, with a spot-face cutter or a 3.5 mm drill turned by hand. The right-hand drawing shows the copper side, mirrored:
-   - column **F**, rows 1 to 15 (between the Nano's two rows of pins)
-   - column **K**, rows 2, 3, 6, 7 and 8 (so D11, D10, D7, D6 and D5 are not joined to the CAN Pal)
-3. **Fit the four wire links** on the component side, using insulated solid wire:
-   - **B2 to B0** and **M0 to M2**: carry 3.3 V from the Nano's 3V3 pin along row 0 to the CAN Pal's Vcc row
-   - **N2 to N6**: ties SLNT to 3.3 V, which switches off the transmitter
-   - **M3 to M12**: joins the CAN Pal's GND to the Nano's GND
-4. **Solder the headers**: two 15-way female headers in columns C and I, rows 1 to 15, and the CAN Pal's 7-way header in column O, rows 2 to 8.
-5. **Check with a meter before fitting the boards.** Each of these pairs should read as connected: C2 and O2 (3V3 to Vcc), O6 and O2 (SLNT to Vcc), I12 and O3 (GND), I4 and O4 (D9 to RX), I5 and O5 (D8 to TX). Each of these should read as open: C2 and I2, I2 and O2, I6 and O6, O2 and O3, and every pair of neighbouring rows.
-6. Fit the Nano and the CAN Pal, set the CAN Pal's **termination switch to OFF**, and wire the OBD pigtail to its screw terminal: pin 14 to L, pin 5 to GND, pin 6 to H.
+1. **Check the pin labels.** The drawing shows the Feather from the top with its USB socket at the top. Its long 16-pin side is on the left, reading RST, 3V, NC, GND, A0–A5, SCK, MO, MI, RX, TX, DB. Its short 12-pin side is on the right, level with the bottom twelve, reading BAT, EN, USB, 13, 12, 11, 10, 9, 6, 5, SCL, SDA. The CAN Pal header, with its screw terminal pointing right, reads Vcc, GND, RX, TX, SLNT, CANH, CANL from top to bottom. Compare both with the silkscreen on your boards before cutting.
+2. **Cut the strips** on the copper side, with a spot-face cutter or a 3.5 mm drill bit turned by hand. The right-hand drawing shows the copper side, mirrored:
+   - column **G**, rows 5 to 16 (between the Feather's two rows of pins)
+   - column **M**, rows 11, 12, 15 and 16 (so pins 10, 9, SCL and SDA are not joined to the CAN Pal)
+3. **Fit the three wire links** on the component side, using insulated solid wire:
+   - **N2 to N11**: 3.3 V from the Feather's 3V row to the CAN Pal's Vcc row
+   - **P11 to P15**: ties SLNT to 3.3 V, which switches off the transmitter
+   - **O4 to O12**: joins the CAN Pal's GND to the Feather's GND row
+4. **Solder the headers**: the 16-way female header in column C, rows 1 to 16; the 12-way in column K, rows 5 to 16; and the CAN Pal's 7-way header in column Q, rows 11 to 17.
+5. **Check with a meter before fitting the boards.**
+   - These pairs should read as connected: C2 and Q11 (3V to Vcc), Q15 and Q11 (SLNT to Vcc), C4 and Q12 (GND), K13 and Q13 (pin 6 to RX), K14 and Q14 (pin 5 to TX).
+   - These pairs should read as open: C13 and K13, K11 and Q11, K15 and Q15, Q11 and Q12, and every pair of neighbouring rows.
+6. Fit the Feather and the CAN Pal. Set the CAN Pal's **termination switch to OFF**, and wire the OBD pigtail to its screw terminal: pin 14 to L, pin 5 to GND, pin 6 to H.
 
-Rows 4 and 5 are left uncut, so the copper strips themselves join the CAN Pal's RX to D9 (GPIO18) and TX to D8 (GPIO17), matching `config.h`.
+Rows 13 and 14 are left uncut, so the copper strips themselves join the CAN Pal's RX to pin 6 and its TX to pin 5, matching `config.h`.
+
+### Software
+
+1. Install the **Arduino IDE 2**. In Boards Manager, install **esp32 by Espressif Systems** (tested with 3.3.9), then select **Tools → Board → esp32 → Adafruit Feather ESP32-S3 2MB PSRAM**.
+2. Open `esp32/canwatch_esp32/canwatch_esp32.ino`. In `config.h`, set `CW_BITRATE` (500000 for most cars) and change `CW_WIFI_PASSWORD`. Upload. With no model loaded, the sketch starts in **record** mode and the NeoPixel shows blue. If the upload doesn't start, hold BOOT, tap RESET and let go of BOOT, then upload again.
+3. **Learning drives.** Plug the Feather into a laptop, which also powers it. Record each operating state: ignition on, cold start, idle, urban, motorway, parking, and night or rain. Then record one separate ordinary drive of 30 minutes or more, tagged `calibrate`, which sets the threshold:
+   ```
+   pip install pyserial numpy
+   python3 esp32/tools/serial_record.py --port /dev/cu.usbmodem101 --tag idle --minutes 10
+   ```
+   On Windows the port looks like `--port COM5`; the Arduino IDE shows its name. Close the Arduino Serial Monitor first, because only one program can use the port.
+4. **Build the model on the laptop**, then turn it into a header file for the sketch:
+   ```
+   python3 canwatch/canwatch.py build --learn 'learn/*.log' --calibrate 'learn/calibrate__*.log' --no-states -o model.json
+   python3 esp32/tools/export_model_h.py model.json > esp32/canwatch_esp32/model.h
+   ```
+5. **Upload the sketch again.** It now starts in **watch** mode:
+   - The NeoPixel blinks green while it watches and flashes red for 10 s after an alert.
+   - Alerts are printed over USB as JSON lines, for example `ALERT {"top_id":"0D0","reason":"ID 0D0 sent 200 frames in 1 s (normally 100)",...}`.
+   - The status page is on the Wi-Fi network `canwatch`, at `http://192.168.4.1/`. It also shows the controller's count of missed frames, which should stay at 0.
+   - In the Serial Monitor, type `record`, `watch` or `status`.
 
 ### How it was checked
 
-- `esp32/canwatch_esp32/canwatch_core.h` holds the detector in plain C++. `esp32/tests/compare_with_python.py` compiles that same file on a PC and runs it beside the Python detector on synthetic traffic: normal driving, a 60 frames/s injection, a flood, a never-seen ID and a slow 4 frames/s injection. **All 599 one-second windows matched**: same score, same named ID, same alert decision. The Python detector itself reproduces the thesis results on ROAD (Section 7).
-- The sketch compiles for the Arduino Nano ESP32 with esp32 core 3.3.9. It uses 30% of flash and 25% of RAM with a 120-ID model.
-- It has **not been run on a physical board yet**. For a bench test, connect the CAN Pal's H, L and GND to a bus that has another node to acknowledge frames, such as the Pi build's two linked channels in Section 5, then replay a ROAD capture with `canplayer`. A listen-only node never acknowledges, so it cannot be the only receiver.
+- The detector is plain C++ in `esp32/canwatch_esp32/canwatch_core.h`. `esp32/tests/compare_with_python.py` compiles that same file on a PC and runs it beside the Python detector on synthetic traffic. The traffic covers normal driving, a 60 frames/s injection, a flood, a never-seen ID and a slow 4 frames/s injection. **All 599 one-second windows matched**: same score, same named ID and same alert decision. The Python detector itself reproduces the thesis results on ROAD (Section 7).
+- The sketch compiles with esp32 core 3.3.9 for the Adafruit Feather ESP32-S3 2MB PSRAM (34% of flash and 24% of RAM with a 120-ID model). It also compiles for the Arduino Nano ESP32.
+- It has **not been run on a physical board yet**. For a bench test, connect the CAN Pal's H, L and GND to a bus where another node acknowledges frames, then replay a recorded capture with `canplayer`. The Pi build's two linked channels (Section 5) can serve as that bus. A listen-only node never acknowledges, so it can't be the only receiver.
 
 ## Files
 
@@ -229,7 +237,7 @@ Rows 4 and 5 are left uncut, so the copper strips themselves join the CAN Pal's 
 | `tests/test_on_road.py` | Replays the ROAD dataset through the detector |
 | `bill_of_materials.csv` | Full parts list |
 | `figures/` | Wiring, software and bench-test illustrations (fig4: ESP32 wiring, fig5: ESP32 stripboard layout) |
-| `esp32/canwatch_esp32/` | Arduino sketch for the Nano ESP32: `canwatch_core.h` (detector), `app.h` (CAN, LEDs, Wi-Fi), `config.h`, `model.h` |
+| `esp32/canwatch_esp32/` | Arduino sketch for the Feather ESP32-S3 (also builds for the Nano ESP32): `canwatch_core.h` (detector), `app.h` (CAN, LED, Wi-Fi), `config.h`, `model.h` |
 | `esp32/tools/` | `export_model_h.py` (model.json to model.h), `serial_record.py` (record learning drives over USB) |
 | `esp32/tests/` | C++ core test and comparison with the Python detector |
 | `esp32/bill_of_materials_esp32.csv` | ESP32 parts list |

@@ -1,17 +1,21 @@
 Item,Part,Qty,Supplier (example),Unit price GBP,Price basis,Purpose
-1,Arduino Nano ESP32 with headers (ABX00083; ESP32-S3),1,The Pi Hut (sold out 18 Dec) / CPC Farnell / RS / Rapid,18.10,The Pi Hut price checked 18 Dec 2026,Runs the detector; built-in CAN controller (TWAI) with listen-only mode; Wi-Fi; RGB LED
-2,Adafruit CAN Pal CAN bus transceiver TJA1051T/3 (Adafruit 5708),1,The Pi Hut (sold out 18 Dec) / Pimoroni / Adafruit,3.60,The Pi Hut price checked 18 Dec 2026,3.3 V CAN transceiver; SLNT pin disables its transmitter; termination switch
-3,"Stripboard (Veroboard) 2.54 mm, at least 24 holes x 17 strips",1,Any,4.00,Estimate,Holds the Nano and the CAN Pal (layout in figures/fig5_stripboard.png)
-4,"15-way 2.54 mm female header x2 + solid insulated link wire",1,Any,3.00,Estimate,Socket for the Nano; four wire links
-5,OBD-II J1962 16-pin male connector to open-ended pigtail cable (about 1 m),1,Amazon / eBay / Copperhill,10.00,Estimate,Car connection (pins 5 / 6 / 14 used)
-6,12 V car socket to USB-C adapter (5 V; 15 W or more),1,Any,12.00,Estimate,Power in the car
-7,USB-C data cable 1 m,1,Any,5.00,Estimate,Power in the car; also connects to the laptop for recording and uploading
-8,Small ABS enclosure about 100 x 60 x 25 mm + PG7 cable gland,1,Any,6.00,Estimate,Housing and strain relief
-9,Ferrules 0.5 mm2 + heat-shrink,1,Any,2.00,Estimate,Screw terminals; insulate unused pigtail wires
+1,"Adafruit Feather ESP32-S3, 4 MB flash + 2 MB PSRAM (Adafruit 5477)",1,Pimoroni,17.00,Estimate (check Pimoroni),Runs the detector; built-in CAN controller (TWAI) with listen-only mode; Wi-Fi; NeoPixel status LED
+2,Adafruit CAN Pal CAN bus transceiver TJA1051T/3 (Adafruit 5708),1,Pimoroni,4.00,Estimate (check Pimoroni),3.3 V CAN transceiver; SLNT pin disables its transmitter; termination switch
+3,Feather Header Kit 12-pin + 16-pin female headers (Adafruit 2886),1,Pimoroni,1.00,Estimate,Socket for the Feather on the stripboard
+4,"Stripboard (Veroboard) 2.54 mm, at least 26 holes x 20 strips",1,Any,4.00,Estimate,Holds the Feather and the CAN Pal (layout in figures/fig5_stripboard.png)
+5,Solid insulated link wire (e.g. 0.6 mm),1,Any,2.00,Estimate,Three wire links
+6,OBD-II J1962 16-pin male connector to open-ended pigtail cable (about 1 m),1,Amazon / eBay / Copperhill,10.00,Estimate,Car connection (pins 5 / 6 / 14 used)
+7,12 V car socket to USB-C adapter (5 V; 15 W or more),1,Any,12.00,Estimate,Power in the car
+8,USB-C data cable 1 m,1,Any,5.00,Estimate,Power in the car; also connects to the laptop for recording and uploading
+9,Small ABS enclosure about 100 x 70 x 25 mm + PG7 cable gland,1,Any,6.00,Estimate,Housing and strain relief
+10,Ferrules 0.5 mm2 + heat-shrink,1,Any,2.00,Estimate,Screw terminals; insulate unused pigtail wires
 ,,,,,,
-,Total (items 1-9),,,63.70,About £64 incl. VAT,
+,Total (items 1-10),,,63.00,About £63 incl. VAT,
 ,,,,,,
 ,Tools (not in total),,,,,
 T1,Digital multimeter,1,,,,Identify pigtail wires; check stripboard cuts and links
 T2,Soldering iron + strip cutter (or 3.5 mm drill bit),1,,,,Stripboard
 T3,Laptop with Arduino IDE 2 and Python 3,1,,,,Record learning drives; build the model; upload the sketch
+,,,,,,
+,Alternative board,,,,,
+A1,Arduino Nano ESP32 (ABX00083),1,CPC Farnell / RS / Rapid,18.10,The Pi Hut price 18 Dec 2026,Same sketch builds for it (pins D8/D9); needs its own stripboard layout

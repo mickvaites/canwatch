@@ -1,5 +1,5 @@
-// canwatch_esp32 - listen-only CAN intrusion detector for an Arduino Nano ESP32
-// with an Adafruit CAN Pal (TJA1051T/3) transceiver. Thesis Section 9.3, microcontroller version.
+// canwatch_esp32 - listen-only CAN intrusion detector for an Adafruit Feather ESP32-S3
+// (or Arduino Nano ESP32) with an Adafruit CAN Pal (TJA1051T/3) transceiver. Thesis Section 9.3, microcontroller version.
 //
 // Two modes:
 //   record  streams every frame over USB in candump -L format, for the learning drives
