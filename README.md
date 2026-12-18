@@ -130,7 +130,7 @@ Once the model is learned, watching needs only the arrays in `model.json`: about
 
 ## 9. ESP32 option (Arduino Nano ESP32)
 
-A cheaper, smaller build of the same detector: about £63 instead of £145. It runs the v2 detector only (no state layer, no evidence files), and needs a laptop for the learning drives. It is the microcontroller route Section 9.3 mentions, and the step towards a production device.
+A cheaper, smaller build of the same detector: about £64 instead of £145. It runs the v2 detector only (no state layer, no evidence files), and needs a laptop for the learning drives. It is the microcontroller route Section 9.3 mentions, and the step towards a production device.
 
 ![ESP32 wiring](figures/fig4_esp32_wiring.png)
 
@@ -142,14 +142,14 @@ A cheaper, smaller build of the same detector: about £63 instead of £145. It r
 |---|---|---|---|
 | 1 | Arduino Nano ESP32 with headers (ABX00083) | 1 | £18.10 |
 | 2 | Adafruit CAN Pal, TJA1051T/3 (product 5708) | 1 | £3.60 |
-| 3 | Half-size breadboard or stripboard | 1 | ~£4 |
-| 4 | Jumper wires | 6 | ~£2 |
+| 3 | Stripboard (Veroboard), 2.54 mm, at least 24 holes × 17 strips | 1 | ~£4 |
+| 4 | 15-way 2.54 mm female headers (for the Nano) and solid insulated link wire | 2 + wire | ~£3 |
 | 5 | OBD-II male to open-ended pigtail, about 1 m | 1 | ~£10 |
 | 6 | 12 V car socket to USB-C adapter | 1 | ~£12 |
 | 7 | USB-C data cable, 1 m | 1 | ~£5 |
 | 8 | Small enclosure + cable gland | 1 | ~£6 |
 | 9 | Ferrules and heat-shrink | 1 | ~£2 |
-| | **Total** | | **about £63** |
+| | **Total** | | **about £64** |
 
 ### Wiring
 
@@ -187,6 +187,27 @@ A cheaper, smaller build of the same detector: about £63 instead of £145. It r
    - The status page is on Wi-Fi network `canwatch` at `http://192.168.4.1/`. It also shows the controller's count of frames missed, which should stay at 0.
    - In the Serial Monitor, type `record`, `watch` or `status` to switch mode or check.
 
+
+### Building it on stripboard
+
+![Stripboard layout](figures/fig5_stripboard.png)
+
+The layout uses a piece of 2.54 mm stripboard (Veroboard) 24 holes wide and 17 strips high, with the strips running left to right. The Nano ESP32 plugs into two 15-way female headers so it can be removed for programming. The CAN Pal sits on its own 7-way male header, turned so its header runs down column O and its screw terminal faces outwards.
+
+1. **Check the pin labels.** The drawing assumes the Nano's usual pin order: looking from the top with the USB socket at the top, the left side reads D13, 3V3, B0, A0–A7, VBUS, B1, GND, VIN, and the right side D12, D11 … D2, GND, RST, RX0, TX1. The CAN Pal header, with the screw terminal pointing right, reads Vcc, GND, RX, TX, SLNT, CANH, CANL from top to bottom. Compare both with the silkscreen on your boards before cutting.
+2. **Cut the strips** on the copper side, with a spot-face cutter or a 3.5 mm drill turned by hand. The right-hand drawing shows the copper side, mirrored:
+   - column **F**, rows 1 to 15 (between the Nano's two rows of pins)
+   - column **K**, rows 2, 3, 6, 7 and 8 (so D11, D10, D7, D6 and D5 are not joined to the CAN Pal)
+3. **Fit the four wire links** on the component side, using insulated solid wire:
+   - **B2 to B0** and **M0 to M2**: carry 3.3 V from the Nano's 3V3 pin along row 0 to the CAN Pal's Vcc row
+   - **N2 to N6**: ties SLNT to 3.3 V, which switches off the transmitter
+   - **M3 to M12**: joins the CAN Pal's GND to the Nano's GND
+4. **Solder the headers**: two 15-way female headers in columns C and I, rows 1 to 15, and the CAN Pal's 7-way header in column O, rows 2 to 8.
+5. **Check with a meter before fitting the boards.** Each of these pairs should read as connected: C2 and O2 (3V3 to Vcc), O6 and O2 (SLNT to Vcc), I12 and O3 (GND), I4 and O4 (D9 to RX), I5 and O5 (D8 to TX). Each of these should read as open: C2 and I2, I2 and O2, I6 and O6, O2 and O3, and every pair of neighbouring rows.
+6. Fit the Nano and the CAN Pal, set the CAN Pal's **termination switch to OFF**, and wire the OBD pigtail to its screw terminal: pin 14 to L, pin 5 to GND, pin 6 to H.
+
+Rows 4 and 5 are left uncut, so the copper strips themselves join the CAN Pal's RX to D9 (GPIO18) and TX to D8 (GPIO17), matching `config.h`.
+
 ### How it was checked
 
 - `esp32/canwatch_esp32/canwatch_core.h` holds the detector in plain C++. `esp32/tests/compare_with_python.py` compiles that same file on a PC and runs it beside the Python detector on synthetic traffic: normal driving, a 60 frames/s injection, a flood, a never-seen ID and a slow 4 frames/s injection. **All 599 one-second windows matched**: same score, same named ID, same alert decision. The Python detector itself reproduces the thesis results on ROAD (Section 7).
@@ -207,7 +228,7 @@ A cheaper, smaller build of the same detector: about £63 instead of £145. It r
 | `setup/bench-test.sh`, `setup/vcan-test.sh` | Tests without a car |
 | `tests/test_on_road.py` | Replays the ROAD dataset through the detector |
 | `bill_of_materials.csv` | Full parts list |
-| `figures/` | Wiring, software and bench-test illustrations (fig4: ESP32 wiring) |
+| `figures/` | Wiring, software and bench-test illustrations (fig4: ESP32 wiring, fig5: ESP32 stripboard layout) |
 | `esp32/canwatch_esp32/` | Arduino sketch for the Nano ESP32: `canwatch_core.h` (detector), `app.h` (CAN, LEDs, Wi-Fi), `config.h`, `model.h` |
 | `esp32/tools/` | `export_model_h.py` (model.json to model.h), `serial_record.py` (record learning drives over USB) |
 | `esp32/tests/` | C++ core test and comparison with the Python detector |
