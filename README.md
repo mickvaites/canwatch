@@ -1,6 +1,6 @@
 # canwatch: a listen-only retrofit prototype of the v2 detector (thesis Section 9.3)
 
-canwatch is a small box that plugs into a car's OBD-II port, listens to the CAN bus without ever transmitting, and raises an alert, naming the responsible message ID, when any ID starts arriving faster than it normally does in the car's current operating state. It is the v2 per-ID rate detector of Chapter 6, rebuilt for a Raspberry Pi, with the operating-state recognition of Section 7.3 as an optional layer.
+canwatch is a small box (Raspberry Pi version, or a cheaper ESP32 version in Section 9) that plugs into a car's OBD-II port, listens to the CAN bus without ever transmitting, and raises an alert, naming the responsible message ID, when any ID starts arriving faster than it normally does in the car's current operating state. It is the v2 per-ID rate detector of Chapter 6, rebuilt for a Raspberry Pi, with the operating-state recognition of Section 7.3 as an optional layer.
 
 ![How it connects](figures/fig1_wiring.png)
 
@@ -126,7 +126,72 @@ The 0.01 results match the 18 December re-run of Chapter 5 alert for alert (thre
 
 ## 8. From prototype to microcontroller
 
-Once the model is learned, watching needs only the arrays in `model.json`: about 100 IDs × (median, spread) as 16-bit integers, plus a lookup from ID to index. That fits easily in an STM32 or ESP32 with a built-in CAN controller (ESP32 "TWAI" has a listen-only mode) and a transceiver such as the SN65HVD230. The learning and building would stay on a laptop; the microcontroller would only count, compare and raise an alert. This is the production path Section 9.3 points to; the Pi version exists to collect the learning data and test the idea.
+Once the model is learned, watching needs only the arrays in `model.json`: about 100 IDs × (median, spread) as 16-bit integers, plus a lookup from ID to index. That fits easily in an STM32 or ESP32 with a built-in CAN controller (ESP32 "TWAI" has a listen-only mode) and a transceiver such as the SN65HVD230. The learning and building would stay on a laptop; the microcontroller would only count, compare and raise an alert. This is the production path Section 9.3 points to; Section 9 below is a first version of it, built on an Arduino Nano ESP32.
+
+## 9. ESP32 option (Arduino Nano ESP32)
+
+A cheaper, smaller build of the same detector: about £63 instead of £145. It runs the v2 detector only (no state layer, no evidence files), and needs a laptop for the learning drives. It is the microcontroller route Section 9.3 mentions, and the step towards a production device.
+
+![ESP32 wiring](figures/fig4_esp32_wiring.png)
+
+**Why these parts.** The **Arduino Nano ESP32** (ESP32-S3) has a CAN controller built in (Espressif call it TWAI) that has a listen-only mode, plus Wi-Fi and an RGB LED. It is an official Arduino board, so it uses the normal Arduino IDE. The **Adafruit CAN Pal** (TJA1051T/3) is a 3.3 V CAN transceiver with a **silent pin**: tied to 3.3 V, it switches the transmitter off in hardware. So this version is listen-only twice over, with the software setting and the wiring both preventing transmission. It also has a termination switch, which must be OFF in the car. Boards with a transceiver built in (such as the LILYGO T-CAN485) were not chosen: the T-CAN485's power input is rated to 12 V, below a running car's 14.4 V, and it has no silent pin.
+
+**Bill of materials:** [`esp32/bill_of_materials_esp32.csv`](esp32/bill_of_materials_esp32.csv). Both main parts were out of stock at The Pi Hut on 18 December 2026. CPC Farnell, RS and Rapid stock the Nano ESP32; Pimoroni and Adafruit stock the CAN Pal.
+
+| # | Part | Qty | Price |
+|---|---|---|---|
+| 1 | Arduino Nano ESP32 with headers (ABX00083) | 1 | £18.10 |
+| 2 | Adafruit CAN Pal, TJA1051T/3 (product 5708) | 1 | £3.60 |
+| 3 | Half-size breadboard or stripboard | 1 | ~£4 |
+| 4 | Jumper wires | 6 | ~£2 |
+| 5 | OBD-II male to open-ended pigtail, about 1 m | 1 | ~£10 |
+| 6 | 12 V car socket to USB-C adapter | 1 | ~£12 |
+| 7 | USB-C data cable, 1 m | 1 | ~£5 |
+| 8 | Small enclosure + cable gland | 1 | ~£6 |
+| 9 | Ferrules and heat-shrink | 1 | ~£2 |
+| | **Total** | | **about £63** |
+
+### Wiring
+
+| From | To |
+|---|---|
+| CAN Pal VCC | Nano 3V3 |
+| CAN Pal **SLNT** | Nano **3V3** (silent: transmitter off) |
+| CAN Pal GND | Nano GND |
+| CAN Pal RX | Nano D9 (GPIO18) |
+| CAN Pal TX | Nano D8 (GPIO17) |
+| CAN Pal terminal H | OBD pin 6 (CAN-High) |
+| CAN Pal terminal L | OBD pin 14 (CAN-Low) |
+| CAN Pal terminal GND | OBD pin 5 (signal ground) |
+| CAN Pal termination switch | **OFF** |
+| OBD pin 16 (+12 V) and all other wires | not connected, insulated |
+
+### Software
+
+1. Install the **Arduino IDE 2**. In Boards Manager install **esp32 by Espressif Systems** (tested with 3.3.9), then select **Tools → Board → esp32 → Arduino Nano ESP32**.
+2. Open `esp32/canwatch_esp32/canwatch_esp32.ino`. In `config.h`, set `CW_BITRATE` (500000 for most cars) and change `CW_WIFI_PASSWORD`. Upload. With no model loaded, it starts in **record** mode and the LED is blue.
+3. **Learning drives.** Plug the Nano into a laptop (it powers from the laptop's USB) and record each operating state, using the same plan as in Section 6:
+   ```
+   pip install pyserial numpy
+   python3 esp32/tools/serial_record.py --port /dev/cu.usbmodem101 --tag idle --minutes 10
+   ```
+   (Windows: `--port COM5`. The Arduino IDE shows the port name.) Close the Arduino Serial Monitor first, because only one program can use the port.
+4. **Build the model on the laptop** with the same program as the Pi, then turn it into a header file for the sketch:
+   ```
+   python3 canwatch/canwatch.py build --learn 'learn/*.log' --calibrate 'learn/calibrate__*.log' --no-states -o model.json
+   python3 esp32/tools/export_model_h.py model.json > esp32/canwatch_esp32/model.h
+   ```
+5. Upload the sketch again. It now starts in **watch** mode. Then:
+   - The LED blinks green while it watches and flashes red for 10 s after an alert.
+   - Alerts are printed over USB as JSON lines, for example `ALERT {"top_id":"0D0","reason":"ID 0D0 sent 200 frames in 1 s (normally 100)",...}`.
+   - The status page is on Wi-Fi network `canwatch` at `http://192.168.4.1/`. It also shows the controller's count of frames missed, which should stay at 0.
+   - In the Serial Monitor, type `record`, `watch` or `status` to switch mode or check.
+
+### How it was checked
+
+- `esp32/canwatch_esp32/canwatch_core.h` holds the detector in plain C++. `esp32/tests/compare_with_python.py` compiles that same file on a PC and runs it beside the Python detector on synthetic traffic: normal driving, a 60 frames/s injection, a flood, a never-seen ID and a slow 4 frames/s injection. **All 599 one-second windows matched**: same score, same named ID, same alert decision. The Python detector itself reproduces the thesis results on ROAD (Section 7).
+- The sketch compiles for the Arduino Nano ESP32 with esp32 core 3.3.9. It uses 30% of flash and 25% of RAM with a 120-ID model.
+- It has **not been run on a physical board yet**. For a bench test, connect the CAN Pal's H, L and GND to a bus that has another node to acknowledge frames, such as the Pi build's two linked channels in Section 5, then replay a ROAD capture with `canplayer`. A listen-only node never acknowledges, so it cannot be the only receiver.
 
 ## Files
 
@@ -142,7 +207,11 @@ Once the model is learned, watching needs only the arrays in `model.json`: about
 | `setup/bench-test.sh`, `setup/vcan-test.sh` | Tests without a car |
 | `tests/test_on_road.py` | Replays the ROAD dataset through the detector |
 | `bill_of_materials.csv` | Full parts list |
-| `figures/` | Wiring, software and bench-test illustrations |
+| `figures/` | Wiring, software and bench-test illustrations (fig4: ESP32 wiring) |
+| `esp32/canwatch_esp32/` | Arduino sketch for the Nano ESP32: `canwatch_core.h` (detector), `app.h` (CAN, LEDs, Wi-Fi), `config.h`, `model.h` |
+| `esp32/tools/` | `export_model_h.py` (model.json to model.h), `serial_record.py` (record learning drives over USB) |
+| `esp32/tests/` | C++ core test and comparison with the Python detector |
+| `esp32/bill_of_materials_esp32.csv` | ESP32 parts list |
 | `experiments/` | The thesis experiments rebuilt (v1, v2, two-sided v2, state grammar, ANTLR4 grammars) and their per-capture results. Datasets are not included: download ROAD, can-train-and-test, SynCAN and GEM-CAN from their publishers. |
 
 ## Licence

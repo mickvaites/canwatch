@@ -1,0 +1,16 @@
+Item,Part,Qty,Supplier (example),Unit price GBP,Price basis,Purpose
+1,Arduino Nano ESP32 with headers (ABX00083; ESP32-S3),1,The Pi Hut (sold out 18 Dec) / CPC Farnell / RS / Rapid,18.10,The Pi Hut price checked 18 Dec 2026,Runs the detector; built-in CAN controller (TWAI) with listen-only mode; Wi-Fi; RGB LED
+2,Adafruit CAN Pal CAN bus transceiver TJA1051T/3 (Adafruit 5708),1,The Pi Hut (sold out 18 Dec) / Pimoroni / Adafruit,3.60,The Pi Hut price checked 18 Dec 2026,3.3 V CAN transceiver; SLNT pin disables its transmitter; termination switch
+3,Half-size solderless breadboard or small stripboard,1,Any,4.00,Estimate,Holds the Nano and the CAN Pal
+4,Jumper wires male-male (6),1,Any,2.00,Estimate,"3V3, GND, RX, TX, SLNT links"
+5,OBD-II J1962 16-pin male connector to open-ended pigtail cable (about 1 m),1,Amazon / eBay / Copperhill,10.00,Estimate,Car connection (pins 5 / 6 / 14 used)
+6,12 V car socket to USB-C adapter (5 V; 15 W or more),1,Any,12.00,Estimate,Power in the car
+7,USB-C data cable 1 m,1,Any,5.00,Estimate,Power in the car; also connects to the laptop for recording and uploading
+8,Small ABS enclosure about 100 x 60 x 25 mm + PG7 cable gland,1,Any,6.00,Estimate,Housing and strain relief
+9,Ferrules 0.5 mm2 + heat-shrink,1,Any,2.00,Estimate,Screw terminals; insulate unused pigtail wires
+,,,,,,
+,Total (items 1-9),,,62.70,About £63 incl. VAT,
+,,,,,,
+,Tools (not in total),,,,,
+T1,Digital multimeter,1,,,,Identify pigtail wires for pins 5 / 6 / 14 / 16
+T2,Laptop with Arduino IDE 2 and Python 3,1,,,,Record learning drives; build the model; upload the sketch
