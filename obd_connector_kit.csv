@@ -1,0 +1,17 @@
+Item,Part,Qty,Needed for,Supplier (example),Unit price GBP,Price basis,Purpose
+K1,"OBD-II J1962 16-pin male plug to open-ended pigtail cable, about 1 m, 16 cores",1,All builds,Amazon UK / eBay UK / Copperhill,10.00,Estimate,Plugs into the car's diagnostic socket; you use 3 cores (Pi and Feather) or 4 cores (Waveshare)
+K2,"OBD-II male-to-female extension lead, about 30-50 cm (optional)",1,All builds (optional),Amazon UK / eBay UK,6.00,Estimate,Takes the strain off the car's socket and lets you route the lead out of the footwell
+K3,Inline mini (ATM) blade fuse holder with 18 AWG leads,1,Waveshare only,Halfords / CPC Farnell / Amazon UK,3.00,Estimate,Protects the always-live pin 16 feed to the Waveshare board
+K4,Mini (ATM) blade fuse 1 A (pack),1,Waveshare only,Halfords / CPC Farnell / Amazon UK,2.00,Estimate,"Fuse for K3; the board draws well under 0.2 A at 12 V"
+K5,Bootlace ferrules 0.5 mm2 (assorted pack) + crimp tool,1,All builds,Any,2.00,Estimate (crimper not included),Clean ends for the screw terminals
+K6,"Heat-shrink tubing, assorted 3-6 mm",1,All builds,Any,2.00,Estimate,Insulate every unused pigtail core one by one
+K7,PG7 cable gland or grommet,1,All builds,Any,1.00,Estimate,Strain relief where the lead enters the enclosure
+K8,Small cable ties,1,All builds,Any,1.00,Estimate,Keep the lead clear of the pedals
+,,,,,,,
+,"Total, Pi or Feather build (K1, K5-K8)",,,,16.00,About £16 incl. VAT; K1 is already in each main BOM,
+,"Total, Waveshare build (K1, K3-K8)",,,,21.00,About £21 incl. VAT; K1 is already in each main BOM,
+,Optional extension lead (K2),,,,6.00,,
+,,,,,,,
+,Tools (not in total),,,,,,
+T1,Digital multimeter with continuity buzzer,1,All builds,,,,Identify which core goes to which pin; check the fuse
+T2,Wire stripper,1,All builds,,,,

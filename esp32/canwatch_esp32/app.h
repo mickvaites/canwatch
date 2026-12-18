@@ -20,7 +20,9 @@ static char led_now = 1;
 static void led(char c) {
   if (c == led_now) return;
   led_now = c;
-#if defined(PIN_NEOPIXEL)
+#if defined(CW_NO_LED)
+  (void)c;
+#elif defined(PIN_NEOPIXEL)
   rgbLedWrite(PIN_NEOPIXEL, c == 'r' ? 40 : 0, c == 'g' ? 40 : 0, c == 'b' ? 40 : 0);
 #elif defined(LED_RED) && defined(LED_GREEN) && defined(LED_BLUE)
   digitalWrite(LED_RED, c == 'r' ? LOW : HIGH);
@@ -31,7 +33,8 @@ static void led(char c) {
 #endif
 }
 static void led_begin() {
-#if defined(PIN_NEOPIXEL)
+#if defined(CW_NO_LED)
+#elif defined(PIN_NEOPIXEL)
 #ifdef NEOPIXEL_POWER
   pinMode(NEOPIXEL_POWER, OUTPUT); digitalWrite(NEOPIXEL_POWER, HIGH);
 #endif
@@ -158,7 +161,7 @@ static void cw_setup() {
   led_begin();
   lock = xSemaphoreCreateMutex();
   delay(1500);
-  Serial.printf("# canwatch_esp32: %u IDs, threshold %.2f, %d bit/s, listen-only. Mode: %s\n",
+  Serial.printf("# canwatch_esp32 on " CW_BOARD_NAME ": %u IDs, threshold %.2f, %d bit/s, listen-only. Mode: %s\n",
                 (unsigned)CW_N, (double)CW_THRESHOLD, CW_BITRATE, recording ? "record" : "watch");
   start_can();
 #if CW_WIFI

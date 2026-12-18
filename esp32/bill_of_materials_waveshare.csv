@@ -1,0 +1,16 @@
+Item,Part,Qty,Supplier (example),Unit price GBP,Price basis,Purpose
+1,Waveshare ESP32-S3-RS485-CAN (ESP32-S3; 16 MB flash; 8 MB PSRAM; isolated CAN and RS485; 7-36 V input; rail-mount case),1,Waveshare (direct) / Amazon UK,16.00,Estimate from US$18.99 list price; add shipping/import,Runs the detector; built-in CAN controller (TWAI) with listen-only mode; isolated CAN transceiver on screw terminals; Wi-Fi
+2,OBD-II J1962 16-pin male connector to open-ended pigtail cable (about 1 m),1,Amazon UK / eBay UK / Copperhill,10.00,Estimate,Car connection (pins 6 / 14 for CAN; 16 / 4 for power)
+3,Inline mini (ATM) blade fuse holder + 1 A mini blade fuse,1,Halfords / CPC Farnell / Amazon UK,5.00,Estimate,Fuses the always-live pin 16 feed
+4,Ferrules 0.5 mm2 + heat-shrink,1,Any,2.00,Estimate,Screw terminals; insulate unused pigtail wires
+5,USB-C data cable 1 m,1,Any,5.00,Estimate,Laptop connection for uploading the sketch and recording learning drives
+,,,,,,
+,Total (items 1-5),,,38.00,About £38 plus any shipping or import charge,
+,,,,,,
+,Not needed with this board,,,,,
+,"Stripboard, headers, link wire, separate transceiver, 12 V USB adapter, enclosure",,,,,The board has its own CAN transceiver and case and takes 7-36 V directly
+,,,,,,
+,Tools (not in total),,,,,
+T1,Digital multimeter,1,,,,Identify pigtail wires; check the fuse
+T2,Small flat screwdriver,1,,,,Screw terminals
+T3,Laptop with Arduino IDE 2 and Python 3,1,,,,Record learning drives; build the model; upload the sketch
