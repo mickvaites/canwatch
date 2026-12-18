@@ -2,6 +2,8 @@
 
 canwatch runs on a Tesla Model 3 or Model Y with **no code changes**. What changes is **where you plug it in**. The car's own OBD-II socket carries too little traffic to learn from, so you tap the vehicle CAN bus at the diagnostic connector behind the rear of the centre console, using an off-the-shelf adapter harness. That harness ends in a standard OBD-II socket, so the canwatch lead in [OBD_KIT.md](OBD_KIT.md) plugs straight into it. The parts list is in `tesla_kit.csv`.
 
+The Raspberry Pi build is in [canwatch](https://github.com/mickvaites/canwatch); both ESP32 builds are in [canwatchesp32](https://github.com/mickvaites/canwatchesp32).
+
 ![canwatch on a Tesla Model 3 or Model Y](figures/fig8_tesla.png)
 
 ## Why not the OBD-II socket under the dashboard?

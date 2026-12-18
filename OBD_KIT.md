@@ -2,6 +2,8 @@
 
 Every canwatch build (Raspberry Pi, Adafruit Feather ESP32-S3 + CAN Pal, and Waveshare ESP32-S3-RS485-CAN) connects to the car through its OBD-II diagnostic socket. That is the 16-pin J1962 socket, usually under the dashboard on the driver's side. This page lists the parts for the lead and shows which pins each build uses. The parts list is in `obd_connector_kit.csv`.
 
+The Raspberry Pi build is in [canwatch](https://github.com/mickvaites/canwatch); both ESP32 builds are in [canwatchesp32](https://github.com/mickvaites/canwatchesp32).
+
 ![OBD-II pinout and wiring per build](figures/fig7_obd_connector.png)
 
 ## Parts
